@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sales Prospect Finder (Demo)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      max-width: 1000px;
+    }
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 1rem;
+    }
+    textarea, button {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .small {
+      font-size: 0.8rem;
+      color: #555;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sales Prospect Finder (Demo)</h1>
+  <p class="small">
+    This is a <strong>practice version</strong>. It does NOT really search the internet yet.
+    It just shows fake results so we can get the layout working.
+  </p>
+
+  <label for="description">Company / Technology Description</label>
+  <textarea id="description" rows="4" placeholder="Example: Industrial conveyor cleaning systems"></textarea>
+
+  <button id="searchBtn">Find Prospects</button>
+
+  <div id="status" class="small"></div>
+  <div id="results"></div>
+
+  <script>
+    // This function just returns FAKE data so we can see the UI.
+    function getFakeResults(query) {
+      // We ignore the query for now and just return the same 5–10 companies
+      return [
+        {
+          name: "Example Automation Inc.",
+          website: "https://example-automation.com",
+          location: "Chicago, IL, USA",
+          years_in_business: 18,
+          estimated_revenue: "$50–100M",
+          contact_email: "sales@example-automation.com"
+        },
+        {
+          name: "Precision Robotics LLC",
+          website: "https://precision-robotics.com",
+          location: "Austin, TX, USA",
+          years_in_business: 10,
+          estimated_revenue: "$10–25M",
+          contact_email: "info@precision-robotics.com"
+        },
+        {
+          name: "Industrial Tech Solutions",
+          website: "https://industrialtechsolutions.com",
+          location: "Toronto, ON, Canada",
+          years_in_business: 22,
+          estimated_revenue: "$100–250M",
+          contact_email: "contact@industrialtechsolutions.com"
+        },
+        {
+          name: "Smart Conveyors Co.",
+          website: "https://smartconveyors.co",
+          location: "Columbus, OH, USA",
+          years_in_business: 7,
+          estimated_revenue: "$5–10M",
+          contact_email: "sales@smartconveyors.co"
+        },
+        {
+          name: "CleanLine Automation",
+          website: "https://cleanlineautomation.com",
+          location: "Seattle, WA, USA",
+          years_in_business: 5,
+          estimated_revenue: "$1–5M",
+          contact_email: "sales@cleanlineautomation.com"
+        }
+      ];
+    }
+
+    function renderResults(results) {
+      const resultsEl = document.getElementById('results');
+
+      if (!results.length) {
+        resultsEl.innerHTML = '<p>No results.</p>';
+        return;
+      }
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Years in Business</th>
+              <th>Est. Revenue</th>
+              <th>Best Contact</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      results.forEach((r, index) => {
+        html += `
+          <tr>
+            <td>${index + 1}</td>
+            <td><a href="${r.website}" target="_blank" rel="noopener noreferrer">${r.name}</a></td>
+            <td>${r.location}</td>
+            <td>${r.years_in_business}</td>
+            <td>${r.estimated_revenue}</td>
+            <td><a href="mailto:${r.contact_email}">${r.contact_email}</a></td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody></table>';
+      resultsEl.innerHTML = html;
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const description = document.getElementById('description').value.trim();
+      const statusEl = document.getElementById('status');
+
+      if (!description) {
+        statusEl.textContent = 'Please type a description first.';
+        return;
+      }
+
+      statusEl.textContent = 'Pretending to search… (demo mode)';
+      const fakeResults = getFakeResults(description);
+      renderResults(fakeResults);
+      statusEl.textContent = `Showing ${fakeResults.length} demo results for: "${description}"`;
+    });
+  </script>
+</body>
+</html>
